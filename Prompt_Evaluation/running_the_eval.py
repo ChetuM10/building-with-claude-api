@@ -1,5 +1,7 @@
+import ast
 import json
 import os
+import re
 from anthropic import Anthropic
 from dotenv import load_dotenv
 from statistics import mean
@@ -42,7 +44,10 @@ Please solve the following task:
 
 {test_case["task"]}
 
-Respond only with raw code, JSON or regex pattern. Do not include any formatting, explanations or extra text.
+Guidelines: 
+- handle edge cases and invalid inputs appropriately.
+- Respond only with raw code, JSON or regex pattern.
+- Do not include any formatting, explanations or extra text.
 """
     messages = []
     add_user_message(messages, prompt)
@@ -78,17 +83,62 @@ def grade_by_model(test_case, output):
     add_user_message(messages, eval_prompt)
     # add_assistant_message(messages, "```json")
 
-    eval_text = chat(messages)
+    eval_text = chat(messages).strip().removeprefix(
+        "```json").removesuffix("```").strip()
     return json.loads(eval_text)
+
+
+# Checks if the output is valid JSON (10 if valid, 0 if broken)
+def validate_json(text):
+    try:
+        json.loads(text.strip())
+        return 10
+    except json.JSONDecodeError:
+        return 0
+
+
+# Checks if the output is valid Python syntax (10 if valid, 0 if syntax error)
+def validate_python(text):
+    try:
+        ast.parse(text.strip())
+        return 10
+    except SyntaxError:
+        return 0
+
+
+# Checks if the output is a valid regex pattern (10 if valid, 0 if invalid)
+def validate_regex(text):
+    try:
+        re.compile(text.strip())
+        return 10
+    except re.error:
+        return 0
+
+
+# Picks the right syntax checker based on the test case's "format" field
+def grade_syntax(output, test_case):
+    # Lowercase so "JSON", "Python", "Regex" in dataset.json all match cleanly
+    fmt = test_case["format"].lower()
+    if fmt == "json":
+        return validate_json(output)
+    if fmt == "python":
+        return validate_python(output)
+    return validate_regex(output)
 
 
 def run_test_case(test_case):
     """Calls run_prompt, then grades the result."""
     output = run_prompt(test_case)
 
-    # TODO - Grading
+    # 1. Ask Claude to grade the quality of the answer (1-10)
     model_grade = grade_by_model(test_case, output)
-    score = model_grade["score"]
+    model_score = model_grade["score"]
+
+    # 2. Check the syntax with Python code (10 or 0)
+    syntax_score = grade_syntax(output, test_case)
+
+    # 3. Combine both scores equally into the final score
+    score = (model_score + syntax_score) / 2
     reasoning = model_grade["reasoning"]
 
     return {

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-model = "claude-sonnet-4-5"
+model = "claude-sonnet-5-5"
 
 
 def add_user_message(messages, text):
@@ -45,6 +45,7 @@ def generate_dataset():
         [
         {
             "task": "Description of task",
+            "format": "JSON, Python or Regex"
         },
         ...additional
         ]
@@ -59,9 +60,10 @@ def generate_dataset():
     messages = []
 
     add_user_message(messages, prompt)
-    add_assistant_message(messages, "```json")
-    text = chat(messages, stop_sequences=["```"])
-    return json.loads(text.strip())
+    # add_assistant_message(messages)
+    text = chat(messages).strip().removeprefix(
+        "```json").removesuffix("```").strip()
+    return json.loads(text)
 
 
 dataset = generate_dataset()

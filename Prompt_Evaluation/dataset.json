@@ -1,11 +1,14 @@
 [
   {
-    "task": "Write a Python function that takes an AWS ARN string and extracts the service name from it (e.g., from 'arn:aws:s3:::my-bucket' extract 's3')"
+    "task": "Write a Python function that takes an S3 bucket name and an object key prefix, then uses boto3 to return a list of all object keys under that prefix, handling pagination.",
+    "format": "Python"
   },
   {
-    "task": "Create a JSON object representing an AWS IAM policy that allows read-only access to a specific S3 bucket named 'my-data-bucket'"
+    "task": "Create an IAM policy JSON document that grants read-only access (s3:GetObject and s3:ListBucket) to a bucket named 'company-reports-bucket' and all objects within it.",
+    "format": "JSON"
   },
   {
-    "task": "Write a regex pattern that validates AWS access key IDs, which start with 'AKIA' or 'ASIA' followed by 16 alphanumeric characters"
+    "task": "Write a regular expression that matches valid AWS EC2 instance IDs, which begin with 'i-' followed by either 8 or 17 lowercase hexadecimal characters (e.g., i-0a1b2c3d or i-0a1b2c3d4e5f67890), and nothing else.",
+    "format": "Regex"
   }
 ]
