@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prompt Evaluation Report</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        background: #f7f7f8;
+        color: #1f2328;
+      }
+      .summary {
+        background: #fff;
+        padding: 1.25rem;
+        border-radius: 8px;
+        border: 1px solid #d0d7de;
+        margin-bottom: 1.5rem;
+      }
+      .card {
+        background: #fff;
+        padding: 1.25rem;
+        border-radius: 8px;
+        border: 1px solid #d0d7de;
+        margin-bottom: 1rem;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
+      }
+      .score {
+        color: #0969da;
+      }
+      pre {
+        background: #f6f8fa;
+        padding: 0.75rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="summary">
+      <h1>Prompt Evaluation Report</h1>
+      <p>
+        <strong>Total Cases:</strong> 3 | <strong>Average Score:</strong> 8.67 /
+        10
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>Test Case #1</span>
+        <span class="score">Score: 9 / 10</span>
+      </div>
+      <h3>Inputs</h3>
+      <pre>
+{
+  &quot;height&quot;: &quot;178&quot;,
+  &quot;weight&quot;: &quot;75&quot;,
+  &quot;goal&quot;: &quot;Build lean muscle mass while maintaining low body fat during an off-season strength training block&quot;,
+  &quot;restrictions&quot;: &quot;None&quot;
+}</pre
+      >
+      <h3>Model Output</h3>
+      <pre>
+# One-Day Meal Plan: Lean Muscle Gain (Off-Season Strength Block)
+
+## Assumptions
+You didn&#x27;t give age, sex, activity level, training time or budget, so I assumed:
+- Male, about 25 years old
+- Strength training 4-5 days a week, with the session at **4:30-6:00 pm**
+- Moderate budget
+
+Tell me if any of these are wrong and I&#x27;ll adjust the numbers.
+
+---
+
+## 1. Daily Calories
+- **BMR (Mifflin-St Jeor):** (10 × 75) + (6.25 × 178) − (5 × 25) + 5 ≈ **1,745 kcal**
+- **TDEE:** 1,745 × 1.55 (hard training 4-5 days a week) ≈ **2,700 kcal**
+- **Lean-gain surplus:** about +7%, or 200 kcal, to limit fat gain → **target about 2,900 kcal**
+
+## 2. Macro Targets
+
+| Macro | Amount | Basis | Calories |
+|---|---|---|---|
+| Protein | ~170 g | 2.3 g/kg | 680 |
+| Fat | ~80 g | ~1.0 g/kg | 720 |
+| Carbs | ~375 g | ~5 g/kg, the remainder | 1,500 |
+| **Total** | | | **≈ 2,900** |
+
+Carbs are kept high to fuel heavy lifting and recovery. Protein is split across 5 feedings of roughly 30-45 g.
+
+---
+
+## 3-5. Meal Plan with Timing and Portions
+
+Weights are cooked unless noted, and oats are dry.
+
+### 7:30 am: Breakfast
+| Food | Amount |
+|---|---|
+| Rolled oats (dry) | 90 g |
+| Whole eggs (about 3 large) | 150 g |
+| Banana | 120 g |
+| Whole milk | 250 ml |
+
+**≈ 820 kcal | P 43 g | C 100 g | F 30 g**
+
+### 12:00 pm: Lunch
+| Food | Amount |
+|---|---|
+| Chicken breast, grilled | 130 g |
+| White rice | 250 g |
+| Mixed vegetables | 150 g |
+| Olive oil | 10 g |
+
+**≈ 680 kcal | P 49 g | C 80 g | F 16 g**
+
+### 3:00 pm: Pre-Workout Snack (about 90 minutes before training)
+This is high in carbs, moderate in protein and low in fat for easy digestion.
+
+| Food | Amount |
+|---|---|
+| Nonfat Greek yogurt | 200 g |
+| Plain bagel | 80 g |
+| Honey | 15 g |
+
+**≈ 380 kcal | P 28 g | C 61 g | F 2 g**
+
+### 4:30-6:00 pm: Training
+Drink 500-750 ml of water with a pinch of salt during the session.
+
+### 6:30 pm: Post-Workout Dinner
+| Food | Amount |
+|---|---|
+| Salmon fillet | 140 g |
+| White rice | 250 g |
+| Broccoli | 150 g |
+
+**≈ 665 kcal | P 42 g | C 80 g | F 18 g**
+
+### 9:00 pm: Evening Snack
+| Food | Amount |
+|---|---|
+| Whole-wheat bread | 70 g (2 slices) |
+| Peanut butter | 20 g |
+
+**≈ 300 kcal | P 12 g | C 35 g | F 12 g**
+
+---
+
+## Daily Totals
+
+| | Target | Plan |
+|---|---|---|
+| Calories | 2,900 | ≈ 2,850 |
+| Protein | 170 g | ≈ 174 g |
+| Carbs | 375 g | ≈ 356 g |
+| Fat | 80 g | ≈ 78 g |
+
+The plan lands within about 2% of target. If weight gain stalls, add 100-150 g of cooked rice or a banana.
+
+---
+
+## 6. Budget Adjustments
+- Swap salmon for canned tuna, chicken thighs or lean ground beef.
+- Use eggs, oats, rice, bananas, frozen vegetables and bread as the base, since they are cheap.
+- Buy Greek yogurt in large tubs, or use cottage cheese or milk instead.
+
+## Notes
+- **Weight tracking:** Aim for 0.25-0.5 kg of gain per month. Adjust calories by ±150-200 kcal if you gain faster or slower.
+- **Fiber and micronutrients:** Eat vegetables and fruit with most meals.
+- **Hydration:** Drink 3-4 L of water per day.
+- **Optional supplement:** Creatine monohydrate, 3-5 g daily, has strong evidence for strength and lean mass.</pre
+      >
+      <h3>Reasoning</h3>
+      <p>
+        The output meets all required criteria: a daily calorie total, a macro
+        breakdown, and meals with exact foods, portions and timing. The
+        calculations are correct and internally consistent, and the food
+        nutrient estimates are close to real values. The deductions are for
+        small inconsistencies, such as the protein distribution claim and the
+        carb shortfall, and for the limited scope of a single day built on
+        assumptions.
+      </p>
+      <div class="grid">
+        <div>
+          <h4>Strengths</h4>
+          <ul>
+            <li>
+              The calorie and macro math is accurate and transparent: Mifflin-St
+              Jeor BMR, an activity multiplier, a modest 200 kcal surplus, and
+              macros that add up to about 2,900 kcal.
+            </li>
+            <li>
+              Meals list specific foods, gram portions and clock times, with
+              nutrient timing built around a stated training window. Per-meal
+              estimates are realistic and sum to the daily totals shown (about
+              2,845 kcal, 174 g protein, 356 g carbs, 78 g fat).
+            </li>
+            <li>
+              Assumptions are stated up front for the missing inputs (age, sex,
+              activity), and the plan adds budget swaps, progress-tracking
+              guidance and an evidence-based creatine note.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Weaknesses</h4>
+          <ul>
+            <li>
+              The claim that protein is split across 5 feedings of roughly 30-45
+              g does not match the plan, since the evening snack has only about
+              12 g and the pre-workout snack about 28 g.
+            </li>
+            <li>
+              Carbs fall about 19 g short of the 375 g target, which the plan
+              glosses over as being within 2%.
+            </li>
+            <li>
+              It gives only a single day with no variety or alternatives, and it
+              relies on assumed age and sex that may not fit the user.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>Test Case #2</span>
+        <span class="score">Score: 9 / 10</span>
+      </div>
+      <h3>Inputs</h3>
+      <pre>
+{
+  &quot;height&quot;: &quot;152&quot;,
+  &quot;weight&quot;: &quot;44&quot;,
+  &quot;goal&quot;: &quot;Fuel endurance performance for a marathon training peak week and maintain body weight&quot;,
+  &quot;restrictions&quot;: &quot;Vegan, gluten-free (celiac disease), allergic to tree nuts&quot;
+}</pre
+      >
+      <h3>Model Output</h3>
+      <pre>
+# One-Day Meal Plan: Marathon Peak Week (Vegan, Gluten-Free, Tree-Nut-Free)
+
+## Assumptions
+You didn&#x27;t give age, sex, workout details, or budget, so I assumed:
+- Female, about 28 years old, 152 cm, 44 kg (BMI about 19)
+- Peak-week long-run day: about 90 minutes (about 16 km) at 7:00 am
+- Moderate budget
+
+Adjust if any of these are wrong.
+
+## 1. Daily Calories
+- BMR (Mifflin-St Jeor): 10(44) + 6.25(152) − 5(28) − 161 ≈ **1,090 kcal**
+- Non-exercise daily activity (×1.3): ≈ 1,415 kcal
+- Long run (about 1 kcal/kg/km × 16 km): ≈ +700 kcal
+- **Target: about 2,300 kcal.** This is also an important floor, because under-fueling at 44 kg raises the risk of low energy availability.
+
+## 2. Macro Targets
+
+| Macro | Per kg | Grams | Kcal | % |
+|---|---|---|---|---|
+| Carbohydrate | ~8.4 g | ~370 g | ~1,480 | 63% |
+| Protein | ~1.9 g | ~83 g | ~330 | 14% |
+| Fat | ~1.3 g | ~57 g | ~515 | 22% |
+
+## 3–5. Meal Plan with Timing and Portions
+
+All grains and oats must be **certified gluten-free**. Weights for grains, legumes, and quinoa are cooked unless noted.
+
+### 5:45 am: Pre-run (about 225 kcal; 54 C / 2 P / 0.5 F)
+- Banana, 120 g
+- GF rice cakes, 2 (18 g)
+- Jam, 20 g
+
+### 7:00–8:30 am: During the run (about 255 kcal; 66 C)
+- Sports drink, 500 ml (about 30 g carbs), or a vegan GF gel
+- Medjool dates, 2 (48 g, about 36 g carbs), eaten in small pieces over the run
+- Water, 400–600 ml, with a pinch of salt
+
+### 8:45 am: Post-run breakfast, within 30–60 minutes (about 530 kcal; 74 C / 23 P / 16 F)
+- GF rolled oats, 70 g dry, cooked in 250 ml unsweetened fortified soy milk
+- Pumpkin seeds, 15 g
+- Blueberries, 100 g (fresh or frozen)
+- Maple syrup, 15 g
+
+### 12:30 pm: Lunch (about 600 kcal; 78 C / 30 P / 20 F)
+- Cooked quinoa, 180 g
+- Firm tofu, 120 g, pan-seared
+- Roasted sweet potato, 150 g
+- Steamed broccoli, 100 g
+- Olive oil, 8 g
+- Tamari (GF), 10 g
+
+### 3:30 pm: Snack (about 190 kcal; 18 C / 6 P / 10 F)
+- GF rice cakes, 2
+- Peanut butter, 20 g (check the label for tree-nut cross-contamination)
+
+### 6:30 pm: Dinner (about 485 kcal; 80 C / 21 P / 10 F)
+- Cooked brown rice, 180 g
+- Cooked green or brown lentils, 150 g
+- Sautéed spinach and bell pepper, 200 g total
+- Olive oil, 8 g
+- Lemon, cumin, and garlic to taste
+
+### Daily Totals (approximate)
+
+| | Planned | Target |
+|---|---|---|
+| Calories | ~2,285 | ~2,300 |
+| Carbs | ~370 g | ~370 g |
+| Protein | ~84 g | ~83 g |
+| Fat | ~57 g | ~57 g |
+
+If you&#x27;re still hungry, add 150 g of unsweetened fortified soy yogurt with fruit, which adds about 90 kcal and 6 g of protein.
+
+## 6. Budget Adjustments
+- Buy oats (certified GF), rice, lentils, potatoes, bananas, and frozen berries in bulk. These are the cheapest carb sources.
+- Swap dates and sports drink for homemade drink mix: 500 ml water, 30 g sugar, a pinch of salt, and a splash of juice.
+- Use dried lentils instead of tofu at dinner, and frozen broccoli or spinach.
+- Sunflower seeds can replace pumpkin seeds.
+
+## Safety and Nutrition Notes
+- **Tree nuts:** Avoid almond, cashew, and oat-based products made in shared facilities. Check labels on plant milks, granola, and protein powders. Coconut is generally tolerated, but confirm with your allergist.
+- **Celiac:** Avoid seitan, soy sauce (use tamari), and non-certified oats. Check labels on sports drinks and gels for cross-contamination.
+- **Vegan nutrients:** Supplement **B12**, and check **vitamin D, iron/ferritin, iodine, and omega-3 (algae oil)** with your doctor. Eating vitamin C foods with iron-rich meals helps absorption, as with the lemon and peppers at dinner.
+- **Hydration:** Aim for 2.5–3 L total through the day. Add sodium during and after long runs.
+- This plan is a general template. A sports dietitian can individualize it, especially given celiac disease and low body weight.</pre
+      >
+      <h3>Reasoning</h3>
+      <p>
+        The output meets all required elements: a daily calorie total, a macro
+        breakdown, and meals with exact foods, portions and timing. The
+        arithmetic is internally consistent, and spot-checking the foods shows
+        the macros are roughly accurate. Dietary restrictions are handled
+        carefully, with relevant safety notes. The deductions are for the
+        reliance on assumptions, the single-day scope, and minor clarity and
+        nuance issues.
+      </p>
+      <div class="grid">
+        <div>
+          <h4>Strengths</h4>
+          <ul>
+            <li>
+              Gives a transparent calorie calculation (about 2,300 kcal) with
+              stated assumptions, a macro table, and meal totals that sum
+              consistently to the targets.
+            </li>
+            <li>
+              Meals list specific foods, gram portions and clock times,
+              including pre-run, during-run and post-run fueling, so it is
+              actionable for a long-run day.
+            </li>
+            <li>
+              Respects every restriction: vegan, certified GF oats and tamari,
+              no tree nuts, with label and cross-contamination warnings. Also
+              covers vegan micronutrient risks and low energy availability.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Weaknesses</h4>
+          <ul>
+            <li>
+              Relies on assumed age, sex and run length, and plans only one
+              long-run day, so it is not a full peak-week plan with varied
+              training days.
+            </li>
+            <li>
+              Fat is on the low side (22%) and some portions are approximate.
+              The tree-nut note about oat products is slightly confusing, and
+              the plan does not mention that peanuts are legumes and can still
+              cross-react in some people.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>Test Case #3</span>
+        <span class="score">Score: 8 / 10</span>
+      </div>
+      <h3>Inputs</h3>
+      <pre>
+{
+  &quot;height&quot;: &quot;203&quot;,
+  &quot;weight&quot;: &quot;118&quot;,
+  &quot;goal&quot;: &quot;Lose 5 kg of fat over the next 8 weeks while preserving strength for powerlifting competition&quot;,
+  &quot;restrictions&quot;: &quot;Lactose intolerant, halal, no shellfish&quot;
+}</pre
+      >
+      <h3>Model Output</h3>
+      <pre>
+# One-Day Meal Plan: Powerlifter Fat-Loss Phase
+
+**Assumptions (not provided):** male, about 30 years old, metric units (203 cm, 118 kg), lifting 4-5 days/week, training at about 5 pm. Adjust if any of these differ.
+
+## 1. Calories
+- **BMR (Mifflin-St Jeor):** 10(118) + 6.25(203) − 5(30) + 5 ≈ **2,300 kcal**
+- **TDEE (×1.55 for heavy lifting):** ≈ **3,500 kcal**
+- **Deficit:** 5 kg fat × 7,700 kcal ÷ 56 days ≈ 690 kcal/day
+- **Target:** about **2,800 kcal/day**, which is roughly 0.6 kg/week (about 0.5% of bodyweight). This is slow enough to protect strength.
+
+## 2. Macros
+
+| Macro | Target | Basis | kcal |
+|---|---|---|---|
+| Protein | ~235 g | 2.0 g/kg, to preserve muscle | 940 |
+| Fat | ~75-85 g | ~0.65-0.7 g/kg, enough for hormone health | ~700 |
+| Carbs | ~290 g | the remainder, to fuel heavy training | ~1,160 |
+
+## 3. Meal Timing
+Protein is spread across 5 feedings of about 30-85 g each. Most carbs fall around training (pre- and post-workout). Fat is kept low in the meals closest to the workout.
+
+## 4-5. Meal Plan (all weights are cooked unless stated)
+
+**Meal 1, Breakfast (7:30)**
+- 4 whole eggs (200 g), scrambled in 3 g oil
+- Rolled oats, 100 g dry, cooked in water
+- 1 medium banana (120 g)
+- *≈ 955 kcal: P 39 g / F 27 g / C 95 g*
+
+**Meal 2, Lunch (12:30)**
+- Halal chicken breast, 250 g
+- Basmati rice, 250 g cooked (about 80 g dry)
+- Broccoli or mixed vegetables, 150 g
+- Olive oil, 10 g
+- *≈ 850 kcal: P 87 g / F 20 g / C 80 g*
+
+**Meal 3, Pre-workout (15:30)**
+- Lactose-free or halal-certified whey isolate (or pea/soy protein), 35 g powder, mixed with water
+- 3 Medjool dates (about 70 g)
+- *≈ 325 kcal: P 29 g / F 1 g / C 50 g*
+
+**Training (17:00-18:30).** Drink water with electrolytes. Creatine monohydrate, 5 g daily, is optional.
+
+**Meal 4, Post-workout dinner (19:00)**
+- Halal lean beef sirloin, 200 g
+- Boiled potatoes, 300 g
+- Salad (cucumber, tomato, leaves), 150 g, with 5 g olive oil and lemon
+- *≈ 650 kcal: P 64 g / F 17 g / C 59 g*
+
+**Meal 5, Evening snack (21:30)**
+- Lactose-free plain yogurt (0% fat), 150 g, or soy yogurt
+- Almonds, 20 g
+- *≈ 200 kcal: P 19 g / F 10 g / C 10 g*
+
+### Daily Totals
+**≈ 2,800 kcal | Protein ~238 g | Carbs ~294 g | Fat ~76 g | Fiber ~35 g**
+
+## 6. Restriction Check and Budget Adjustments
+- **Lactose-free:** only lactose-free yogurt and isolate or plant protein are used. No milk, cheese, or butter.
+- **Halal:** use certified halal chicken and beef. Check supplements for gelatin or non-halal capsules.
+- **No shellfish:** fin fish such as tuna, salmon, or tilapia can replace the chicken or beef.
+- **Budget swaps:**
+  - Chicken thighs (skinless) or lean mince instead of sirloin.
+  - Canned tuna or sardines instead of fresh fish.
+  - Lentils or chickpeas, or extra eggs, to replace some meat.
+  - Frozen vegetables, and bulk oats and rice.
+  - Bananas or raisins instead of dates.
+
+## Adjustments
+- Weigh yourself 3-4 times a week and use the weekly average.
+- If you lose less than 0.4 kg/week, cut about 150 kcal, mostly from carbs on rest days.
+- If you lose more than 0.8 kg/week, or your lifts drop, add 150-200 kcal as carbs.
+- On rest days, reduce rice and potatoes by about 100 g each.
+- Drink 3.5-4.5 L of water daily.</pre
+      >
+      <h3>Reasoning</h3>
+      <p>
+        The plan covers all required elements: daily calories, a macro
+        breakdown, and timed meals with exact foods and portions. It respects
+        every dietary restriction and gives practical adjustment guidance. The
+        main flaw is an internal calorie inconsistency, mainly the overstated
+        Meal 1 calories, plus small description mismatches. These reduce
+        precision but do not make the plan unusable.
+      </p>
+      <div class="grid">
+        <div>
+          <h4>Strengths</h4>
+          <ul>
+            <li>
+              Gives a clear calorie calculation (BMR, TDEE, deficit) and sets a
+              2,800 kcal target. It also sets macro targets of about 238 g
+              protein, 294 g carbs and 76 g fat, and the daily macro totals
+              match the target.
+            </li>
+            <li>
+              Every meal lists specific foods, gram portions and clock times,
+              with carbs placed around training. All lactose, halal and
+              shellfish restrictions are handled, with sensible swaps and
+              adjustment rules.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Weaknesses</h4>
+          <ul>
+            <li>
+              The listed meal calories do not add up. Meal 1 is labelled 955
+              kcal but its macros give about 780 kcal, and the five meal figures
+              sum to about 2,980 kcal rather than 2,800.
+            </li>
+            <li>
+              Some details are loose. The stated protein spread of 30-85 g per
+              feeding does not match meals of 19 g and 39 g. Several assumptions
+              (age, sex, training time) are invented, and the macro table&#x27;s
+              kcal column is only approximate.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
